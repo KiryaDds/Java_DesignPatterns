@@ -1,0 +1,44 @@
+@startuml task_3_3_myUML
+skinparam classAttributeIconSize 0
+hide circle
+
+interface Readable {
+    +checkout()
+    +returnBook()
+}
+
+class Book implements Readable {
+    -String name;
+    -boolean checkedOut;
+    +Book(String name, boolean checkedOut)
+    +checkout()
+    +returnBook()
+}
+
+class NonfictionBook extends Book {
+    +NonfictionBook(String name)
+}
+
+class FictionBook extends Book {
+    -boolean isAPlay
+    +FictionBook(String name, boolean isAPlay)
+}
+
+class BookCollection implements Readable {
+    ~ArrayList<Readable> children = new ArrayList<>(); {final}
+    +getChildren(): ArrayList<Readable>
+    +add(Readable readable)
+    +remove(Readable readable)
+    +checkout()
+    +returnBook()
+}
+
+class LibraryClient {
+    +main(String[] args) {static}
+    +checkoutReadable(Readable readable) {static}
+    +returnReadable(Readable readable) {static}
+}
+
+BookCollection "1" o-- "0..*" Readable
+LibraryClient ..> Readable
+@enduml
